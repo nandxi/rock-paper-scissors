@@ -16,3 +16,4 @@ function getHumanChoice() {
     return humanChoice;
 }
 
+let humanScore, computerScore = 0;
