@@ -40,10 +40,6 @@ function playGame() {
         }
     }
         playRound(getHumanChoice(), getComputerChoice());
-        playRound(getHumanChoice(), getComputerChoice());
-        playRound(getHumanChoice(), getComputerChoice());
-        playRound(getHumanChoice(), getComputerChoice());
-        playRound(getHumanChoice(), getComputerChoice());
 
         console.log(`Your score: ${humanScore}`);
         console.log(`Computer score: ${computerScore}`);
@@ -57,4 +53,17 @@ function playGame() {
         }
 }
 
-playGame();
+let buttonDiv = document.createElement("div");
+let rock = document.createElement("button");
+let paper = document.createElement("button");
+let scissors = document.createElement("button");
+
+rock.textContent = "Rock";
+paper.textContent = "Paper";
+scissors.textContent = "Scissors";
+
+buttonDiv.appendChild(rock);
+buttonDiv.appendChild(paper);
+buttonDiv.appendChild(scissors);
+
+document.body.appendChild(buttonDiv);
