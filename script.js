@@ -20,7 +20,6 @@ let humanScore = 0;
 let computerScore = 0;
 
 function playRound(humanChoice, computerChoice) {
-    humanChoice = humanChoice.toLowerCase();
 
     if (humanChoice === "rock" && computerChoice === "scissors") {
         humanScore = humanScore + 1;
@@ -39,6 +38,12 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
+function addToDiv(text) {
+    let para = document.createElement("p");
+    para.textContent = text;
+    resultDiv.appendChild(para);
+}
+
 let buttonDiv = document.createElement("div");
 let rock = document.createElement("button");
 let paper = document.createElement("button");
@@ -55,22 +60,13 @@ buttonDiv.appendChild(scissors);
 document.body.appendChild(buttonDiv);
 
 rock.addEventListener("click", () => {
-    let result = playRound("rock", getComputerChoice());
-    let para = document.createElement("p");
-    para.textContent = result;
-    resultDiv.appendChild(para);
+     addToDiv(playRound("rock", getComputerChoice()));
 })
 paper.addEventListener("click", () => {
-    let result = playRound("paper", getComputerChoice());
-    let para = document.createElement("p");
-    para.textContent = result;
-    resultDiv.appendChild(para);
+    addToDiv(playRound("paper", getComputerChoice()));
 })
 scissors.addEventListener("click", () => {
-    let result = playRound("scissors", getComputerChoice());
-    let para = document.createElement("p");
-    para.textContent = result;
-    resultDiv.appendChild(para);
+    addToDiv(playRound("scissors", getComputerChoice()));
 })
 
 let resultDiv = document.createElement("div");
