@@ -23,19 +23,19 @@ function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
 
     if (humanChoice === "rock" && computerChoice === "scissors") {
-        console.log("You win! Rock beats scissors");
         humanScore = humanScore + 1;
+        return "You win! Rock beats scissors";
     } else if (humanChoice === "paper" && computerChoice === "rock") {
-        console.log("You win! Paper beats Rock");
         humanScore = humanScore + 1;
+        return "You win! Paper beats Rock";
     } else if (humanChoice === "scissors" && computerChoice === "paper") {
-        console.log("You win! Scissors beat Paper");
         humanScore = humanScore + 1;
+        return "You win! Scissors beat Paper";
     } else if (humanChoice === computerChoice) {
-        console.log("It's a Tie");
+        return "It's a Tie";
     } else {
-        console.log("You lose!")
         computerScore = computerScore + 1;
+        return "You lose!";
     }
 }
 
@@ -55,11 +55,23 @@ buttonDiv.appendChild(scissors);
 document.body.appendChild(buttonDiv);
 
 rock.addEventListener("click", () => {
-    playRound("rock", getComputerChoice());
+    let result = playRound("rock", getComputerChoice());
+    let para = document.createElement("p");
+    para.textContent = result;
+    resultDiv.appendChild(para);
 })
 paper.addEventListener("click", () => {
-    playRound("paper", getComputerChoice());
+    let result = playRound("paper", getComputerChoice());
+    let para = document.createElement("p");
+    para.textContent = result;
+    resultDiv.appendChild(para);
 })
 scissors.addEventListener("click", () => {
-    playRound("scissors", getComputerChoice());
+    let result = playRound("scissors", getComputerChoice());
+    let para = document.createElement("p");
+    para.textContent = result;
+    resultDiv.appendChild(para);
 })
+
+let resultDiv = document.createElement("div");
+document.body.appendChild(resultDiv);
